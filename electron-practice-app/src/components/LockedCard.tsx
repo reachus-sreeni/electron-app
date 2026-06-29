@@ -11,8 +11,8 @@ export default function LockedCard({ title, lockedText, unlocked, children }: Lo
   return (
     <div className="rounded-lg border border-border bg-card p-3">
       <div className="mb-1.5 flex items-center gap-1.5">
-        {!unlocked && <span className="text-xs text-text-locked">{"\uD83D\uDD12"}</span>}
-        <span className={`text-[11px] tracking-wide ${unlocked ? "text-text-muted" : "text-text-locked"}`}>
+        {!unlocked && <span className="text-[10px] text-text-locked">🔒</span>}
+        <span className={`text-[11px] tracking-widest ${unlocked ? "text-text-muted" : "text-text-locked"}`}>
           {title.toUpperCase()}
         </span>
       </div>

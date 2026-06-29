@@ -11,12 +11,25 @@ function Divider() {
   return <div className="h-7 w-px bg-border" />;
 }
 
-function IconButton({ children, active, onClick }: { children: React.ReactNode; active?: boolean; onClick?: () => void }) {
+function IconBtn({
+  children,
+  active,
+  onClick,
+  title,
+}: {
+  children: React.ReactNode;
+  active?: boolean;
+  onClick?: () => void;
+  title?: string;
+}) {
   return (
     <button
+      title={title}
       onClick={onClick}
-      className={`flex h-8 w-8 items-center justify-center rounded-lg border text-sm ${
-        active ? "border-blue bg-[#2a3142] text-[#93c5fd]" : "border-border-soft bg-button text-text-muted hover:bg-[#2a3142]"
+      className={`no-drag flex h-8 w-8 items-center justify-center rounded-lg border text-sm transition-colors ${
+        active
+          ? "border-green bg-green/10 text-green"
+          : "border-border-soft bg-button text-text-muted hover:bg-border-soft hover:text-text-primary"
       }`}
     >
       {children}
@@ -29,42 +42,43 @@ export default function HorizontalToolbar(props: SessionViewProps) {
   const { status, aiLevel, studentLevel, question, liveAnswer, hint, transcript, reviewReady, tips, modelAnswer } = props;
 
   return (
-    <div className="w-[760px] overflow-hidden rounded-[10px] border border-border bg-bg">
-      <div className="flex h-16 items-center gap-3 border-b border-border bg-bg-header px-3.5">
+    <div className="flex w-[800px] flex-col overflow-hidden rounded-[10px] border border-border bg-bg">
+
+      {/* header bar — drag region */}
+      <div className="drag-region flex h-16 shrink-0 items-center gap-3 border-b border-border bg-bg-header px-3.5">
         <StatusPill status={status} />
         <Divider />
         <div className="flex items-center gap-1.5">
-          <span className="text-xs text-text-locked">{"\uD83D\uDD0A"}</span>
-          <LevelMeter level={aiLevel} bars={10} activeColor="#3b82f6" />
+          <span className="text-xs text-text-locked">🔊</span>
+          <LevelMeter level={aiLevel} bars={10} activeColor="var(--blue)" />
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="text-xs text-green">{"\uD83C\uDF99"}</span>
-          <LevelMeter level={studentLevel} bars={10} activeColor="#22c55e" />
+          <span className="text-xs text-green">🎙</span>
+          <LevelMeter level={studentLevel} bars={10} activeColor="var(--green)" />
         </div>
         <Divider />
         <div className="flex-1" />
         <LayoutSelector mode={props.layoutMode} onChange={props.onLayoutChange} />
-        <IconButton>{"\uD83C\uDF99"}</IconButton>
-        <IconButton active={expanded} onClick={() => setExpanded((v) => !v)}>
-          {"\u25be"}
-        </IconButton>
-        <IconButton>{"\u2699"}</IconButton>
-        <IconButton>{"\u2014"}</IconButton>
-        <IconButton>{"\u2715"}</IconButton>
+        <IconBtn onClick={props.onMicToggle} active={props.micActive} title="Toggle mic">🎙</IconBtn>
+        <IconBtn active={expanded} onClick={() => setExpanded((v) => !v)} title="Expand/collapse">▾</IconBtn>
+        <IconBtn onClick={props.onThemeToggle} title="Toggle theme">
+          {props.theme === "dark" ? "🌙" : "☀️"}
+        </IconBtn>
+        <IconBtn onClick={props.onSettings} title="Settings">⚙</IconBtn>
+        <IconBtn onClick={props.onMinimize} title="Minimize">—</IconBtn>
+        <IconBtn onClick={props.onClose} title="Close">✕</IconBtn>
       </div>
 
       {expanded && (
         <div className="flex gap-3 p-3.5">
-          <div className="flex flex-2 flex-col gap-3" style={{ flex: 2 }}>
+          <div className="flex flex-col gap-3" style={{ flex: 2 }}>
             <TranscriptCard lines={transcript} />
             <QACard question={question} liveAnswer={liveAnswer} hint={hint} onRequestHint={props.onRequestHint} onSubmit={props.onSubmit} />
           </div>
           <div className="flex flex-col gap-3" style={{ flex: 1 }}>
             <LockedCard title="technical tips" lockedText="Appears after you submit your answer." unlocked={reviewReady}>
               <ul className="list-disc pl-4 text-xs leading-relaxed text-text-secondary">
-                {tips.map((tip, i) => (
-                  <li key={i}>{tip}</li>
-                ))}
+                {tips.map((tip, i) => <li key={i}>{tip}</li>)}
               </ul>
             </LockedCard>
             <LockedCard title="model answer" lockedText="Revealed after you submit your answer." unlocked={reviewReady}>

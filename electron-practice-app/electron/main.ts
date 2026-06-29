@@ -1,13 +1,14 @@
-import { app, BrowserWindow } from "electron";
+import { app, BrowserWindow, ipcMain } from "electron";
 import * as path from "path";
 
 const isDev = !app.isPackaged;
+let win: BrowserWindow | null = null;
 
 function createWindow(): void {
-  const win = new BrowserWindow({
-    width: 820,
-    height: 880,
-    frame: false, // frameless \u2014 every layout draws its own minimize/close buttons
+  win = new BrowserWindow({
+    width: 540,
+    height: 780,
+    frame: false,
     backgroundColor: "#0b0f17",
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
@@ -21,7 +22,17 @@ function createWindow(): void {
   } else {
     win.loadFile(path.join(__dirname, "../dist/index.html"));
   }
+
+  win.on("closed", () => { win = null; });
 }
+
+// ── window control IPC ────────────────────────────────────────────────────
+ipcMain.on("window-minimize", () => win?.minimize());
+ipcMain.on("window-close",    () => win?.close());
+ipcMain.on("window-resize",   (_event, width: number, height: number) => {
+  win?.setSize(width, height);
+  win?.center();
+});
 
 app.whenReady().then(createWindow);
 

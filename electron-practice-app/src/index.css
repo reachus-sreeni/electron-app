@@ -2,7 +2,64 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ── dark palette (default) ───────────────────────────────────────────────── */
+:root {
+  --bg: #0b0f17;
+  --bg-header: #070e17;
+  --bg-slate: #0f1420;
+  --card: #131a26;
+  --border: #1f2937;
+  --border-soft: #2d3748;
+  --button: #202632;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #9ca3af;
+  --text-locked: #4b5563;
+  --green: #22c55e;
+  --green-soft: #86efac;
+  --green-bg: #111625;
+  --blue: #3b82f6;
+  --indigo: #6366f1;
+  --indigo-light: #eef2ff;
+  --purple: #a78bfa;
+  --yellow: #f6e05e;
+  --red: #ef4444;
+}
+
+/* ── light palette ────────────────────────────────────────────────────────── */
+:root.light {
+  --bg: #f8fafc;
+  --bg-header: #f1f5f9;
+  --bg-slate: #ffffff;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --border-soft: #cbd5e1;
+  --button: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-locked: #94a3b8;
+  --green: #16a34a;
+  --green-soft: #15803d;
+  --green-bg: #f0fdf4;
+  --blue: #2563eb;
+  --indigo: #4f46e5;
+  --indigo-light: #eef2ff;
+  --purple: #7c3aed;
+  --yellow: #b45309;
+  --red: #dc2626;
+}
+
 body {
   margin: 0;
   -webkit-font-smoothing: antialiased;
+  background-color: var(--bg);
+}
+
+/* ── frameless window drag regions ───────────────────────────────────────── */
+.drag-region {
+  -webkit-app-region: drag;
+}
+.no-drag {
+  -webkit-app-region: no-drag;
 }

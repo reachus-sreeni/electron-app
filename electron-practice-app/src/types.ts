@@ -1,6 +1,7 @@
 export type Speaker = "ai" | "student";
 export type SessionStatus = "listening" | "asking" | "idle";
 export type LayoutMode = "vertical" | "horizontal";
+export type ThemeMode = "dark" | "light";
 
 export interface Question {
   id: string;
@@ -23,12 +24,35 @@ export interface HintResponse {
   hint_text: string;
 }
 
-/** Listener shape every UI component subscribes to. Components only ever
- * see these callbacks \u2014 never the transport (fetch/WebSocket) underneath. */
+export interface SessionConfig {
+  resume: string;
+  jobDescription: string;
+  aiProvider: string;
+  aiModelId: string;
+  aiApiKey: string;
+  aiBaseUrl: string;
+  difficulty: string;
+  interviewType: string;
+  focusAreas: string[];
+  maxHints: number;
+}
+
+/** Listener shape every UI component subscribes to. */
 export interface BackendEventHandlers {
   onStatusChanged?: (listening: boolean) => void;
   onVolume?: (label: Speaker, rms: number) => void;
   onTranscription?: (speaker: Speaker, text: string, partial: boolean) => void;
   onHintUsed?: (questionId: string, level: number, text: string) => void;
   onReviewReady?: (questionId: string, tips: string[], modelAnswer: string, score: number) => void;
+}
+
+/** Electron IPC bridge exposed via contextBridge in preload.ts */
+declare global {
+  interface Window {
+    electronAPI?: {
+      minimize: () => void;
+      close: () => void;
+      resize: (width: number, height: number) => void;
+    };
+  }
 }
